@@ -1,0 +1,4 @@
+1 count=3 diameter=1 histogram=1,2,
+2 count=9 diameter=2 histogram=1,4,4,
+3 count=243 diameter=4 histogram=1,12,60,140,30,
+4 count=59049 diameter=6 histogram=1,48,996,10400,37540,10016,48,

@@ -1,0 +1,38 @@
+ℹ [2838/2839] Built SemimagicAudit
+info: .\.\.\.\SemimagicAudit.lean:910:0: 'SemimagicAudit.lift_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:911:0: 'SemimagicAudit.positive_identity' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:912:0: 'SemimagicAudit.line_bound_zero' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:913:0: 'SemimagicAudit.line_bound_one' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:914:0: 'SemimagicAudit.zero_cost_bound' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:915:0: 'SemimagicAudit.one_cost_bound' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:916:0: 'SemimagicAudit.bound_implies_myerson_for_large' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:917:0: 'SemimagicAudit.order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:918:0: 'SemimagicAudit.order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:919:0: 'SemimagicAudit.regular_supported_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:920:0: 'SemimagicAudit.regular_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:921:0: 'SemimagicAudit.avoiding_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:922:0: 'SemimagicAudit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:923:0: 'SemimagicAudit.signed_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:924:0: 'SemimagicAudit.integral_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:925:0: 'SemimagicAudit.round_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:926:0: 'SemimagicAudit.round_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:927:0: 'SemimagicAudit.layer_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:928:0: 'SemimagicAudit.round_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:929:0: 'SemimagicAudit.lift_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:930:0: 'SemimagicAudit.certify_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:931:0: 'SemimagicAudit.draft_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:932:0: 'SemimagicAudit.myerson_except_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:933:0: 'SemimagicAudit.order_four_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:934:0: 'SemimagicAudit.myerson_iff_order_four_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicAudit.lean:935:0: def SemimagicAudit.MyersonConjecture : Prop :=
+∀ (n : ℕ), 0 < n → ∀ (A : Fin n → Fin n → ZMod 3), SemiMagic A → Representable A ((3 * n + 1) / 2)
+info: .\.\.\.\SemimagicAudit.lean:936:0: def SemimagicAudit.DraftClaim : Prop :=
+∀ (n : ℕ), 0 < n → ∀ (A : Fin n → Fin n → ZMod 3), SemiMagic A → Representable A (draftBound n)
+ℹ [2839/2839] Built SemimagicFour
+info: .\.\.\.\SemimagicFour.lean:3129:0: 'SemimagicAudit.Four.order_four_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\SemimagicFour.lean:3130:0: 'SemimagicAudit.Four.myerson_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+SemimagicAudit.draft_verified : SemimagicAudit.DraftClaim
+'SemimagicAudit.draft_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+SemimagicAudit.Four.myerson_verified : SemimagicAudit.MyersonConjecture
+'SemimagicAudit.Four.myerson_verified' depends on axioms: [propext, Classical.choice, Quot.sound]

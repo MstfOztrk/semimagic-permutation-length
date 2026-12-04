@@ -1,0 +1,51 @@
+RELATED-WORK UPDATE
+
+Leep and Myerson (1999), Marriage, Magic, and Solitaire, Section 9,
+Theorem 9, is the stated source for the (q-1)n bound, giving 2n modulo 3.
+The same section reports the exact order-four maximum P(4,3)=6. The
+attribution is based on the relevant passages supplied by the reviewer.
+The public bibliographic record was verified. The mirror PDF could not
+be retrieved independently here. Lean reproduces the upper bound of six,
+and the independent C++ enumeration also attains six.
+https://www.jstor.org/stable/2589146
+https://softbank.iust.ac.ir/MathBooks/American%20Mathematical%20Monthly/106/5-may/4.pdf
+
+Brualdi and Meyer (2015, Lemma 2.2, p. 46) use a related integer lift and
+line-sum completion. The lemma concerns existence. Its proof recovers
+(q-1)n if its target c+pq is chosen as the largest original line sum of
+representatives in {0,...,q-1}. Their main problem minimizes weight or
+intensity over a coset, a different quantity from decomposition length.
+https://people.math.wisc.edu/~rbrualdi/GBreprint.pdf#page=4
+
+The UNSW seminar abstract from 10 May 2016 mentions modular matrices and
+open questions without specifying which modular bounds were known then.
+https://www.unsw.edu.au/science/our-schools/maths/engage-with-us/seminars/2016/semi-magic-squares-permutation-matrices
+
+MathOverflow's official records distinguish these posts:
+- Parent question 462981 was created on 27 January 2024 at 21:12:04 UTC.
+- Answers 463022 and 463023 were written by Timothy Chow in January 2024.
+- Myerson's answer 499014 was created on 11 August 2025 at 05:02:43 UTC.
+  Its first content revision, 47D2F1FB-49BD-46DC-9E2A-3A2971F8AF4E,
+  already contains the third question with the ceil(3n/2) bound.
+https://mathoverflow.net/a/499014
+https://api.stackexchange.com/2.3/posts/499014/revisions?site=mathoverflow&filter=withbody
+https://api.stackexchange.com/2.3/answers/463022;463023?site=mathoverflow
+https://api.stackexchange.com/2.3/questions/462981?site=mathoverflow
+
+Brualdi and Meyer's matrices-mod-k article appeared online in 2017 and in
+its journal issue in 2018. Its publisher abstract verifies that it studies
+generating sets and modular Hilbert numbers. Its full text remains to be
+compared with the exact worst-case quantity max_A beta(A). The corrigendum,
+online 2018 and in its journal issue in 2019, withdraws the signed coefficient
+assertions of Theorems 9 and 12 and says Conjecture 16 is false.
+https://doi.org/10.1080/03081087.2017.1356260
+https://doi.org/10.1080/03081087.2018.1538314
+
+A follow-up search used the exact 4n/3 and ceil(3n/2) bounds, semimagic and
+permutation-decomposition terminology, and the later literature citing the
+matrices-mod-k paper. It did not locate an earlier general bound of
+4n/3+O(1) for this quantity. The full 2018 article remains the main item to
+check. This is a search result and supplies no proof of priority.
+
+These changes concern citations and historical context. The proof sources
+in this edition are byte-for-byte identical to the previously compiled files.

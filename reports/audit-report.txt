@@ -1,0 +1,72 @@
+SEMIMAGIC MOD 3 — LEAN VERIFICATION
+
+MAJOR RESULTS
+
+SemimagicAudit.draft_verified proves the draft's bound for every positive order.
+For n = 3k, 3k+1, or 3k+2, respectively, the bounds are 4k+1, 4k+3, and 4k+4.
+The statement quantifies over all matrices with a common row and column sum
+in Z/3Z. Its conclusion allows padding with zero coefficients, so the number
+of nonzero permutation terms is at most the bound.
+
+SemimagicAudit.Four.myerson_verified proves Gerry Myerson's original bound
+ceil(3n/2) for every positive order, with no additional hypotheses.
+The piecewise bound gives the original inequality for n >= 5 and n = 3.
+Orders 1 and 2 have direct proofs. The proof at order 4 uses the finite
+certificate in SemimagicFour.lean.
+
+FORMAL PROOF
+
+SemimagicAudit.lean proves existence of the Hall matching avoiding unique
+zeros. It proves integral flow rounding by reducing the scaled residual
+flows to an allocation with integral quotas, then applying Hall. The layered
+network preserves all line and symbol totals to the precision required by
+the draft. The proof applies the scalar line bounds, fills equal row and
+column deficits, splits regular nonnegative matrices into permutations, and
+reduces the signed result modulo 3. This proves the draft bound in Lean.
+
+For order 4, the normalized bound directly gives six terms if the common
+line sum is zero. Negation reduces line sum two to line sum one. For line
+sum one, the nine upper-left entries determine the matrix. SemimagicFour.lean
+checks a certificate for every one of the 19,683 ternary codes for those
+entries. Each certificate supplies six slots for permutations and
+coefficients, including zero padding. Its checker verifies the nine entries
+and the common line sum. A Lean theorem transfers a successful check to the
+whole matrix. An external breadth-first search generated the candidate data.
+The proof relies on the checks inside Lean and their soundness theorem.
+
+REPRODUCING THE CHECKS
+
+The build uses Lean 4.19.0 (6caaee842e94) and Mathlib v4.19.0
+(c44e0c8ee63ca166450922a373c7409c5d26b00b). See the package README for the portable Lake build.
+See portable-build-log.txt for the build and axiom output.
+The submitted statements use only propext, Classical.choice, and Quot.sound.
+They do not use sorryAx, native_decide, or any custom axiom.
+
+The original C++ computation independently reproduced maxima 1, 2, 4, 6
+at orders 1 through 4, over 59,304 matrices in total. The original Python
+script independently reproduced all 300 seeded reconstruction checks.
+Those programs are not part of the Lean trust boundary.
+The exact order-four maximum of six is credited to Leep and Myerson (1999,
+Section 9). Lean reproduces its upper bound of six.
+
+ORIGINAL SOURCE AND NOVELTY
+
+Leep and Myerson (1999, Section 9, Theorem 9) give the prior (q-1)n bound,
+which is 2n modulo 3. Brualdi and Meyer (2015, Lemma 2.2) give a related
+construction. The 2n bound can be recovered by making a particular parameter
+choice in that proof.
+https://www.jstor.org/stable/2589146
+https://people.math.wisc.edu/~rbrualdi/GBreprint.pdf#page=4
+
+The third semimagic question is in Gerry Myerson's answer 499014, posted
+on 11 August 2025. The first revision already contains the question. The
+parent thread dates to January 2024. See literature-update.txt for the records.
+https://mathoverflow.net/a/499014
+https://api.stackexchange.com/2.3/posts/499014/revisions?site=mathoverflow&filter=withbody
+
+In the earlier targeted search, we did not find a published result giving
+the same mod-3 upper bound. This does not establish novelty or priority.
+The related matrices-mod-k paper is by Richard A. Brualdi and Seth A. Meyer.
+Its corrigendum removes certain signed coefficient assertions in that paper.
+https://doi.org/10.1080/03081087.2017.1356260
+https://doi.org/10.1080/03081087.2018.1538314
