@@ -83,7 +83,7 @@ n≤4 ve 2≤m≤5 için yapılan kapsamlı genişlik öncelikli aramada bir dur
 
 Lean’de `SemimagicAsymptotic.main`, her 2≤m doğal sayısı için limiti ifade eder ve iki sınırı kendi kanıtında çıkarır. Özgün kaynak Lean 4.37.0-rc2 ve Mathlib ile denetlendi. Biçimsel üst sınır mr ≤ 2(m−1)n+10m⁵ biçimindedir. Lemma 3’e göre daha geniş bir modüler kaldırma sınırı kullanır. Ayrıca bir uyumluluk kopyası yerel Windows Lean 4.19.0 yürütülebilir dosyası ve c44e0c8ee63ca166450922a373c7409c5d26b00b Mathlib sürümüyle yeniden derlendi. Derleme ve ayrı teorem imzası denetiminin ikisi de sıfır çıkış koduyla sonuçlandı ve uyarılar hata olarak ele alındı. Her iki aksiyom raporu da propext, Classical.choice ve Quot.sound bildirdi. Biçimsel kapsam genel alt sınır, limit için yeterli bir genel üst sınır ve limitin kendisidir. Bölüm 5’teki diğer sonuçlar bu metinde matematiksel olarak kanıtlanmıştır. Kaynak özetleri, uyumluluk değişiklikleri ve derleme günlüğü depodadır [6].
 
-**Araştırma durumu ve açıklama.** Bu metin bir ön baskıdır. Kaynaklar problemin ve kullanılan yardımcı sonuçların geçmişini belgeler. Sabit modüldeki asimptotik formülün yayın önceliği henüz belirlenmedi. Matematiksel keşif, biçimselleştirme, hesaplama ve metin hazırlamada ChatGPT/Codex desteği kullanıldı.
+**Araştırma durumu ve açıklama.** Bu metin bir ön baskıdır. Kaynaklar problemin ve kullanılan yardımcı sonuçların geçmişini belgeler. Sabit modüldeki asimptotik formülün yayın önceliği henüz belirlenmedi. Matematiksel keşif, biçimselleştirme, hesaplama ve metin hazırlamada ChatGPT, Codex ve Claude desteği kullanıldı.
 
 ## Kaynakça
 

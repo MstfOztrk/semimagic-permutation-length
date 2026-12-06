@@ -83,7 +83,7 @@ For n≤4 and 2≤m≤5, the accompanying exhaustive breadth-first search uses t
 
 The Lean theorem `SemimagicAsymptotic.main` states the limit for every natural m with 2≤m. It proves both bounds internally. The canonical source was checked in Lean 4.37.0-rc2 with Mathlib. The formal upper estimate is mr ≤ 2(m−1)n+10m⁵, using a more generous modular lift bound than Lemma 3. A compatibility copy was independently rebuilt with the native Windows Lean 4.19.0 executable and Mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b. That build and a separate theorem-signature check each exited with code zero, with warnings treated as errors. Both axiom reports list propext, Classical.choice and Quot.sound. The formal scope is the general lower bound, a general upper bound sufficient for the limit, and the limit itself. The other results in Section 5 are ordinary mathematical proofs in this manuscript. Source hashes, the compatibility differences and the build log are included in the repository [6].
 
-**Research status and disclosure.** This manuscript is a preprint. The cited literature documents the problem and the constituent results. Priority for the fixed-modulus asymptotic formula has not been established. ChatGPT/Codex assisted with mathematical exploration, formalization, computation and preparation of the manuscript.
+**Research status and disclosure.** This manuscript is a preprint. The cited literature documents the problem and the constituent results. Priority for the fixed-modulus asymptotic formula has not been established. ChatGPT, Codex and Claude assisted with mathematical exploration, formalization, computation and preparation of the manuscript.
 
 ## References
 
