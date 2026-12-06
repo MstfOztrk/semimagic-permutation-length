@@ -1,0 +1,7 @@
+m=2 certificates=18 maximum_constructed_length=21
+m=3 certificates=18 maximum_constructed_length=37
+m=4 certificates=18 maximum_constructed_length=48
+m=5 certificates=18 maximum_constructed_length=61
+m=7 certificates=18 maximum_constructed_length=79
+m=11 certificates=18 maximum_constructed_length=112
+PASS certificates=108; max observed discrepancy=7.363636

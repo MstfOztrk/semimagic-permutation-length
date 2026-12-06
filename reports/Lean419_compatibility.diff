@@ -1,0 +1,50 @@
+--- SemimagicAsymptotic.lean
++++ SemimagicAsymptotic419.lean
+@@ -1,4 +1,7 @@
+-import Mathlib
++import Mathlib.Analysis.SpecificLimits.Basic
++import Mathlib.Combinatorics.Hall.Basic
++import Mathlib.Data.ZMod.Basic
++import Mathlib.Tactic
+ 
+ namespace SemimagicAsymptotic
+ 
+@@ -62,9 +65,9 @@
+   have hm' : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+   have ha : a * (m : ℝ) = 2 * ((m : ℝ) - 1) := by
+     dsimp [a]
+-    field_simp
++    field_simp; ring
+   have hinv : Tendsto (fun n : ℕ => (n : ℝ)⁻¹) atTop (𝓝 0) :=
+-    tendsto_inv_atTop_nhds_zero_nat
++    tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
+   have hlow : Tendsto (fun n : ℕ => a - a * (n : ℝ)⁻¹) atTop (𝓝 a) := by
+     simpa using (tendsto_const_nhds (x := a)).sub ((tendsto_const_nhds (x := a)).mul hinv)
+   have hhigh : Tendsto (fun n : ℕ => a + ((C : ℝ) / m) * (n : ℝ)⁻¹) atTop (𝓝 a) := by
+@@ -87,7 +90,7 @@
+     apply (le_div_iff₀ hn').2
+     calc
+       (a - a * (n : ℝ)⁻¹) * (n : ℝ) = a * ((n : ℝ) - 1) := by
+-        field_simp
++        field_simp; ring
+       _ ≤ (B m n : ℝ) := hquot
+   · filter_upwards [eventually_ge_atTop m] with n hn
+     have hn' : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+@@ -109,7 +112,7 @@
+     calc
+       (B m n : ℝ) ≤ a * (n : ℝ) + (C : ℝ) / m := hquot
+       _ = (a + ((C : ℝ) / m) * (n : ℝ)⁻¹) * (n : ℝ) := by
+-        field_simp
++        field_simp; ring
+ 
+ 
+ /-- Append a row and column so that every line sums to zero. -/
+@@ -1056,7 +1059,7 @@
+       dsimp only [D]
+       gcongr
+     have hq : m * (n / m) ≤ n := Nat.mul_div_le n m
+-    have hmono (a b : ℕ) (h : a ≤ b) : m ^ a ≤ m ^ b := by gcongr
++    have hmono (a b : ℕ) (h : a ≤ b) : m ^ a ≤ m ^ b := by gcongr; omega
+     have h2 : m^2 ≤ m^5 := hmono 2 5 (by decide)
+     have h3 : m^3 ≤ m^5 := hmono 3 5 (by decide)
+     calc

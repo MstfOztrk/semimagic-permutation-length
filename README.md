@@ -1,4 +1,21 @@
-# Semimagic matrices modulo 3
+# Permutation length of semimagic matrices
+
+**Preprint · 6 December 2026.** For every fixed integer m ≥ 2, the maximum number of scalar-weighted permutation matrices needed to represent an n × n semimagic matrix over ℤ/mℤ has asymptotic leading coefficient 2 − 2/m.
+
+| Language | Paper | Editable source |
+| --- | --- | --- |
+| English | [PDF](paper/semimagic-permutation-length-en.pdf) | [Markdown](paper/semimagic-permutation-length-en.md) |
+| Türkçe | [PDF](paper/semimagic-permutation-length-tr.pdf) | [Markdown](paper/semimagic-permutation-length-tr.md) |
+
+The [verification report](reports/asymptotic-verification.md) gives the build evidence and reproducibility commands. The [computational supplement](reports/general-modulus-computation.md) records the exact searches and constructive tests.
+
+- [Original general-modulus Lean proof](general/SemimagicAsymptotic.lean)
+- [Lean 4.19 compatibility proof](SemimagicAsymptotic419.lean) and [separate theorem-signature check](CheckMain419.lean)
+- [Native Windows build log](reports/SemimagicLocalBuild419.log) and [compatibility diff](reports/Lean419_compatibility.diff)
+
+The manuscript is shared as a preprint. Research priority for the general asymptotic formula remains undetermined.
+
+## Original mod-3 development
 
 This package contains a proof of Gerry Myerson's bound $\beta(A)\leq\lceil 3n/2\rceil$ and a piecewise bound of $4n/3+O(1)$. Both theorems were checked in Lean 4 with Mathlib. The [proof note](PROOF.md) states the results, explains the construction, and discusses related work. The exact order-four maximum of six is credited to Leep and Myerson (1999).
 

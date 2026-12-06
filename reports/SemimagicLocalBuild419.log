@@ -1,0 +1,41 @@
+Local Windows rebuild started: 2026-12-06 17:32:58 +03:00
+Lean: Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Canonical proof SHA-256: c47b5aea3aadaf3338b7a72b2a10d545a1dc2f0670a6e9c75f8b2302d6a243ef
+Lean 4.19 source SHA-256: a438fb226a5674d8253d36407e31d4c1bc3ed4d37fd1b56750d1de10f146898d
+
+Command: lean -DwarningAsError=true -o SemimagicAsymptotic419.olean SemimagicAsymptotic419.lean
+'SemimagicAsymptotic.lowerWitness_semimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.lowerWitness_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.lowerBound_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.tendsto_B_div_of_upperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.tendsto_B_div_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.regular_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.bounded_residue_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.regular_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.B_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.SemimagicAsymptotic419.0.SemimagicAsymptotic.paint_clones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.SemimagicAsymptotic419.0.SemimagicAsymptotic.split_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.SemimagicAsymptotic419.0.SemimagicAsymptotic.paint_mask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.SemimagicAsymptotic419.0.SemimagicAsymptotic.balanced_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.SemimagicAsymptotic419.0.SemimagicAsymptotic.residue_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SemimagicAsymptotic.upperBound_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build exit code: 0
+Command: lean -DwarningAsError=true CheckMain419.lean
+SemimagicAsymptotic.main : ∀ (m : ℕ),
+  2 ≤ m → Tendsto (fun n => ↑(SemimagicAsymptotic.B m n) / ↑n) atTop (𝓝 (2 - 2 / ↑m))
+'SemimagicAsymptotic.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theorem signature check exit code: 0
+Verified 17 source axiom checks plus a separate main signature and axiom check. Zero errors and warnings.
