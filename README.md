@@ -1,45 +1,42 @@
-# Permutation length of semimagic matrices
+# Modular semimagic matrices
 
-**Preprint · 6 December 2026.** For every fixed integer m ≥ 2, the maximum number of scalar-weighted permutation matrices needed to represent an n × n semimagic matrix over ℤ/mℤ has asymptotic leading coefficient 2 − 2/m.
+**Permutation length over ℤ/mℤ · Mustafa Öztürk · 18 December 2026 · Preprint v2**
 
-| Language | Paper | Editable source |
+How many weighted permutation matrices are needed to represent a square matrix whose rows and columns all have the same sum modulo $m$? Write $B_m(n)$ for the largest minimum length among such matrices of order $n$. Repeated permutations can be combined and zero coefficients removed.
+
+| Manuscript | Read | Source |
 | --- | --- | --- |
-| English | [PDF](paper/semimagic-permutation-length-en.pdf) | [Markdown](paper/semimagic-permutation-length-en.md) |
-| Türkçe | [PDF](paper/semimagic-permutation-length-tr.pdf) | [Markdown](paper/semimagic-permutation-length-tr.md) |
+| Uniform bounds for permutation length of modular semimagic matrices | [English PDF](paper/semimagic-permutation-length-en.pdf) | [Markdown](paper/semimagic-permutation-length-en.md) |
+| Modüler yarı sihirli matrislerde permütasyon uzunluğu için genel sınırlar | [Türkçe PDF](paper/semimagic-permutation-length-tr.pdf) | [Markdown](paper/semimagic-permutation-length-tr.md) |
 
-The [verification report](reports/asymptotic-verification.md) gives the build evidence and reproducibility commands. The [computational supplement](reports/general-modulus-computation.md) records the exact searches and constructive tests.
+[Lean proofs and replay instructions](uniform/) · [Build log](uniform/Semimagic52-build.log) · [Verification report](reports/uniform-verification.md) · [Changes since v1](CHANGELOG.md)
 
-- [Original general-modulus Lean proof](general/SemimagicAsymptotic.lean)
-- [Lean 4.19 compatibility proof](SemimagicAsymptotic419.lean) and [separate theorem-signature check](CheckMain419.lean)
-- [Native Windows build log](reports/SemimagicLocalBuild419.log) and [compatibility diff](reports/Lean419_compatibility.diff)
+## Results
 
-The manuscript is shared as a preprint. Research priority for the general asymptotic formula remains undetermined.
+For $m\geq 2$, $n\geq 1$ and $u=\min(m,n)$, the following bounds hold.
 
-## Original mod-3 development
+$$
+\left\lceil\frac{(2n-1)(u-1)}{u}\right\rceil
+\le B_m(n) \le
+\left\lfloor\frac{2(m-1)n}{m}+52m\right\rfloor.
+$$
 
-This package contains a proof of Gerry Myerson's bound $\beta(A)\leq\lceil 3n/2\rceil$ and a piecewise bound of $4n/3+O(1)$. Both theorems were checked in Lean 4 with Mathlib. The [proof note](PROOF.md) states the results, explains the construction, and discusses related work. The exact order-four maximum of six is credited to Leep and Myerson (1999).
+The additive error is linear in the modulus. The theorem applies to composite as well as prime moduli. The constant 52 is sufficient and may admit improvement. For small orders, the older bound $(m-1)n$ can be better.
 
-The question is the third item in [Myerson's MathOverflow answer](https://mathoverflow.net/a/499014). We would welcome feedback on whether the formulation matches the question and whether an earlier reference gives the stronger general bound.
+* **Varying modulus.** If $m=o(n)$ then $B_m(n)/n-(2-2/m)\to 0$. In particular $B_m(n)/n\to 2$ if also $m\to\infty$. When $m^2=o(n)$ the error in $B_m(n)$ is $o(n/m)$ relative to the leading term $(2-2/m)n$.
+* **Even moduli.** For $h\ge 2$ and $t\ge 6h+4$ we prove $1\le B_{2h}(ht)-(2h-1)t\le104h$. Thus rounding the leading term up fails for infinitely many orders for each even modulus at least four.
+* **Four individual matrices.** The pairs $(m,n)=(4,10),(4,14),(6,9),(6,15)$ have [explicit witnesses](uniform/Examples.lean) of exact lengths 16, 22, 16 and 26 respectively. They give lower bounds on the corresponding maxima.
 
-| File or folder | Contents |
-| --- | --- |
-| [PROOF.md](PROOF.md) | Theorem statements, mathematical proof, and references |
-| `SemimagicAudit.lean` | The general piecewise bound, proved as `SemimagicAudit.draft_verified` |
-| `SemimagicFour.lean` | Order-four certificate and the full theorem `SemimagicAudit.Four.myerson_verified` |
-| `CheckAxioms.lean` | Commands to print the dependencies of both theorems |
-| `reports/` | Verification report, build log, literature notes, and computational logs |
-| `certificate/` and `experiments/` | Certificate generator and independent test programs |
+The [original question](https://mathoverflow.net/a/499014) concerns modulus three. The [earlier proof in this repository](PROOF.md) gives Myerson’s bound in every positive order. [T. Bakhodirkhodzhaev](https://zenodo.org/records/25262539) reports the sharp ternary maximum $\lceil4n/3\rceil$ for $n\geq6$. That external theorem is independent of the formal development here. The general exact maximum remains unresolved in this work.
 
-## Verify the formal proof
+## Verify the results
 
-Install Git and Lean via elan, then run the following from the extracted folder. `lean-toolchain` selects Lean 4.19.0 and `lake-manifest.json` pins the dependencies.
+Start with [the scripts and module guide](uniform/README.md) for the current theorem. The [recorded replay](uniform/Semimagic52-build.log) used Lean 4.19.0 and Mathlib v4.19.0. The extra [witness checks](uniform/examples/verification.log) have a separate log. The source digests can be checked with `sha256sum -c SHA256SUMS.txt` from the repository root.
 
-```sh
-lake exe cache get Mathlib.Data.ZMod.Basic Mathlib.Tactic Mathlib.Combinatorics.Hall.Basic
-lake build +SemimagicFour:olean
-lake env lean CheckAxioms.lean
-```
+The [original fixed-modulus development](reports/asymptotic-verification.md) and the [ternary development](PROOF.md) retain their own build instructions. The two general proofs reuse declaration names and should be built separately. The [computational supplement](reports/general-modulus-computation.md) distinguishes the finite searches from the proofs.
 
-The order-four certificate can take several minutes to check. The expected dependencies of both theorems are `propext`, `Classical.choice`, and `Quot.sound`. The recorded build and axiom output is in [reports/portable-build-log.txt](reports/portable-build-log.txt). If memory is limited, change `"6"` to `"2"` in `moreLeanArgs` in `lakefile.toml`.
+## Türkçe özet
 
-The included Python certificate generator and the independent Python and C++ experiments are supplementary. Their output is unnecessary for checking the Lean proof. For regeneration, run `python certificate/generate.py SemimagicFour.regenerated.lean`.
+Her satır ve sütunun aynı toplamı verdiği bir matrisi, katsayılı permütasyon matrislerinin toplamı olarak yazıyoruz. En zor örneğin gerektirdiği terim sayısını iki taraftan sınırladık. Yeni hata sınırı sayesinde matris büyürken mod da büyüyebiliyor. Ayrıca 4 ve üzerindeki her çift modda, baş terimi yukarı yuvarlamanın yetmediği sonsuz sayıda boyut olduğunu gösterdik. [Türkçe makale](paper/semimagic-permutation-length-tr.pdf) ispatları, [denetim raporu](reports/uniform-verification.md) doğrulamanın kapsamını içeriyor.
+
+This is an AI-assisted preprint. ChatGPT, Codex and Claude contributed to exploration, formalization, computation and writing. No claim of priority or independent peer review is made.

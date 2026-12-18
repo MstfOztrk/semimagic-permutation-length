@@ -1,6 +1,6 @@
-# General asymptotic theorem · verification report
+# Fixed-modulus theorem (v1) · verification report
 
-`SemimagicAsymptotic.main` proves the fixed-modulus limit with one hypothesis, `2 ≤ m`. The lower bound, a finite upper bound sufficient for the limit, and the limit are proved internally. The paper gives a sharper additive constant by choosing the largest representative line sum in the modular correction.
+`SemimagicAsymptotic.main` proves the fixed-modulus limit with one hypothesis, `2 ≤ m`. The lower bound, a finite upper bound sufficient for the limit, and the limit are proved internally. The first edition uses a sharper additive constant in its written proof. See the [separate v2 report](uniform-verification.md) for the uniform bound and even-modulus obstruction.
 
 | Source | Build environment | SHA-256 |
 | --- | --- | --- |

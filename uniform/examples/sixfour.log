@@ -1,0 +1,12 @@
+4 10 16 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+4 10 16 3 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+[7 4 5]
+6 9 16 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+6 9 16 3 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+[4 2 4 2 4]
+4 14 22 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+4 14 22 3 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+[6 8 8]
+6 15 26 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+6 15 26 3 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+[8 4 4 6 4]

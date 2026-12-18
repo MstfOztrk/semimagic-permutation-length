@@ -1,102 +1,214 @@
-# Modüler yarı sihirli matrislerin permütasyon uzunluğu
+# Modüler yarı sihirli matrislerde permütasyon uzunluğu için genel sınırlar
 
-AUTHOR: Mustafa Öztürk
-DATE: 6 Aralık 2026 • Ön baskı
+Mustafa Öztürk · 18 Aralık 2026 · Ön baskı, ikinci sürüm
 
-## Özet
+### Özet
 
-βₘ(A), ℤ/mℤ üzerindeki n × n boyutlu bir A matrisini toplam olarak veren katsayılı permütasyon matrislerinin en az sayısı olsun. Bₘ(n) ile ortak satır ve sütun toplamına sahip matrisler üzerindeki en büyük βₘ(A) değerini gösterelim. Her sabit m ≥ 2 tamsayısı için Bₘ(n) = (2 − 2/m)n + Oₘ(1) olduğunu kanıtlıyoruz. Alt sınır, seçili satırlarda sabit parçalar içeren bir matris ailesinde, tek bir permütasyonun isabet ettiği hücreleri katsayılarına göre saymaktan gelir. Üst sınır için, dengeli kenar renklendirmesi yardımıyla her girdi iki kalana ayrılır ve katsayı adetleri yaklaşık olarak eşitlenir. Düzenli tamamlama ve modüler düzeltme, bu ayrımı bir permütasyon ayrıştırmasına dönüştürür. Sabit modül limiti Lean 4’te biçimselleştirildi ve ayrı bir yerel Windows derlemesinde de doğrulandı.
+Mod $m$ altında $n$ boyutlu her yarı sihirli matris için kaç katsayılı permütasyon matrisi yeterlidir? En kötü durumda $(2-2/m)n+52m$ terimin yettiğini gösteriyoruz. Hata payı modla doğrusal büyüdüğü için sonuç, modun da arttığı dizileri kapsıyor. Seçilen her satırın son hücresine en az bir katkıyı zorlayarak alt sınırı güçlendiriyoruz. Dört ve üzerindeki her çift modda baş terimi yukarı yuvarlamanın yetersiz kaldığı sonsuz sayıda boyut buluyoruz.
 
-**Anahtar kelimeler.** Yarı sihirli matrisler, permütasyon matrisleri, dengeli kenar renklendirmesi, modüler doğrusal birleşimler, biçimsel doğrulama.
+## 1. Problem ve ana sonuçlar
 
-## 1. Giriş ve ana sonuç
+$m\geq 2$, $n\geq 1$ ve $R=\mathbb{Z}/m\mathbb{Z}$ olsun. Tüm satır ve sütun toplamları aynı olan matrise yarı sihirli diyelim. Birleri $(i,\pi(i))$ konumlarında bulunan permütasyon matrisini $P_\pi$ ile gösterelim. $R$ üzerinde $n\times n$ boyutlu yarı sihirli $A$ matrisi için
 
-m ≥ 2 için R = ℤ/mℤ olsun. π ∈ Sₙ için P_π, π(i) = j olduğunda (i,j) girdisi 1, diğer durumlarda 0 olan permütasyon matrisidir. Bütün satır ve sütun toplamları ortak bir d ∈ R değerine eşitse A ∈ Rⁿˣⁿ matrisine yarı sihirli diyelim. A = ∑_{t=1}ʳ c_t P_{π_t}, c_t ∈ R gösterimindeki en küçük r değerini βₘ(A) ile gösterelim. Bₘ(n), yarı sihirli matrisler üzerindeki en büyük βₘ(A) değeridir. Sıfır katsayılar atılabilir ve yinelenen permütasyonlar birleştirilebilir. Bu nedenle sıfır katsayılara ve tekrarlara izin vermek, sıfır dışı katsayılı farklı permütasyonları saymakla aynı minimumu verir.
+$$
+\beta_m(A)=\min\{r:A=\sum_{j=1}^r c_jP_{\pi_j},\ c_j\in R\},\qquad B_m(n)=\max_A\beta_m(A).
+$$
 
-Leep ve Myerson yarı sihirli matrislerin permütasyon ayrıştırmalarını inceledi [1]. Myerson daha sonra B₃(n) ≤ ⌈3n/2⌉ eşitsizliğinin geçerli olup olmadığını sordu [2]. Brualdi ve Meyer, ℤ ve ℤ/mℤ üzerinde ilgili üreteç kümelerini ve ayrıştırma problemlerini ele aldı [3, 4]. Depodaki mod 3 çalışması n = 3k, 3k+1 ve 3k+2 için sırasıyla 4k+1, 4k+3 ve 4k+4 üst sınırlarını, ayrıca bütün n ≥ 1 için Myerson’ın sınırını verir [6].
+tanımlarını kullanalım. Tekrarlanan permütasyonları birleştirip sıfır katsayıları silmek minimumu değiştirmez. Bu sorunu Leep ve Myerson [1], mod 3 özel durumunu Myerson [2], ilgili modüler soruları ise Brualdi ve Meyer [3, 4] ele aldı.
 
-**Teorem 1.** m ≥ 2 ve n ≥ 1 için p = 2⌊n/m⌋ + 2m ve D = 4m(m−1)² olsun. O hâlde Bₘ(n) ≤ (m−1)p + D. n ≥ m için
+**Teorem 1.** $u=\min(m,n)$ olsun. Hem asal hem bileşik modlar için şu sınırlar geçerlidir.
 
-> Bₘ(n) ≥ ⌈2(m−1)(n−1)/m⌉.
+$$
+\left\lceil\frac{(2n-1)(u-1)}{u}\right\rceil\leq B_m(n)\leq\left\lfloor\frac{2(m-1)n}{m}+52m\right\rfloor.
+$$
 
-Ayrıca m, n’yi bölüyorsa n−1 yerine n kullanılabilir. Dolayısıyla her sabit m ≥ 2 için
+**Teorem 2.** $h\geq 2$ ve $t\geq 6h+4$ için fark şu aralıktadır.
 
-> lim_{n→∞} Bₘ(n)/n = 2 − 2/m.
+$$
+1\leq B_{2h}(ht)-(2h-1)t\leq104h.
+$$
 
-Sonuç hem asal hem bileşik modülleri kapsar. Üst sınırdaki toplamsal sabit m’ye bağlıdır ve limitte m sabit tutulur. Aşağıdaki kanıt, ayrıştırmayı oluşturmak için sonlu bir algoritma da verir.
+Üst uç Teorem 1’den gelir. Alt uç, yukarı yuvarlama kuralının genel olarak geçersiz olduğunu gösterir. Sabitlerin en iyi değerlerini bilmiyoruz.
 
-## 2. Tamsayı tamamlama ve modüler kaldırma
+---
 
-**Lemma 2 (taşıma ve düzenli ayrıştırma).** Negatif olmayan tamsayı satır ve sütun kotalarının toplamları eşitse bu kotaları gerçekleştiren negatif olmayan bir tamsayı matrisi vardır. Her satır ve sütun toplamı k olan negatif olmayan bir kare tamsayı matrisi, k permütasyon matrisinin toplamıdır.
+## 2. Son sütundan gelen alt sınır
 
-**Kanıt.** Ortak toplam pozitifse kalan kotaları pozitif olan bir satır ve sütun seçip ilgili hücreye bu iki kotanın küçüğünü ekleyelim. Bu işlem kalan toplamı azaltır ve iki kota toplamını eşit tutar. İşlem sonlu sayıda adımda biter. Düzenli ayrıştırmada k = 0 ise matris sıfırdır. k > 0 ise bir X satır kümesindeki k|X| birim, pozitif girdiler üzerinden komşu olan N(X) sütunlarına dağılır. Bu sütunlar en çok k|N(X)| birim alabildiği için Hall teoremi [7] destek üzerinde bir tam eşleme verir. Eşlemenin permütasyon matrisini çıkarıp k−1 derecesinde tümevarım uygulayalım. □
+$N=n-1$ olsun. $N$ kalıntısının $R$ içinde çarpımsal tersi varsa $d=0$, yoksa $d=1$ seçelim. Her iki durumda da sıfırdan farklı her $a$ için $d-Na\neq 0$ olur. İkinci durumda eşitlik $N$ için bir ters verirdi. $1\leq i\leq N$ için $i$. satırın ilk $N$ hücresine $i$, son hücresine $d-Ni$ yazalım. Son satırı sütun toplamları $d$ olacak biçimde tamamlayalım. Bu satırın toplamı da $nd-Nd=d$ olur.
 
-**Lemma 3 (modüler kaldırma).** Yarı sihirli bir E matrisinin en küçük negatif olmayan temsilcilerinden oluşan tamsayı matrisinin her satır ve sütun toplamı en çok D ise βₘ(E) ≤ D.
+$r$ terimli gösterimde $a$ katsayılı terimlerin sayısı $C_a$ olsun. Bir permütasyonun bir hücreyi seçmesine katkı diyelim. Değeri $a\neq 0$ olan hücrede katkı sayısı ile $a$ katsayılı katkı sayısının toplamı en az ikidir. Tek katkı varsa katsayısı $a$ olmalıdır. İlk $u-1$ satırın her birinde son hücre de en az bir katkı gerektirir. Her terim her satıra bir kez katkıda bulunur. Böylece
 
-**Kanıt.** R_E temsilci matrisi, K ise en büyük satır veya sütun toplamı olsun. Her toplam, E’nin ortak toplamına mod m denktir. Dolayısıyla K’ya olan her açık, m’nin negatif olmayan bir katıdır. Satır ve sütun açıklarının toplamları eşittir. Açıkları m’ye bölelim, Lemma 2 ile bir taşıma matrisi bulalım ve bunun m katını R_E’ye ekleyelim. Böylece E’ye mod m denk, K-düzenli bir matris elde edilir. Lemma 2 bu matrisi K ≤ D permütasyona ayırır. □
+$$
+2N+1\leq r+C_a,\qquad (u-1)(2N+1)\leq (u-1)r+\sum_{a=1}^{u-1}C_a\leq ur.
+$$
 
-Lemma 3 doğrudan A’ya uygulandığında βₘ(A) ≤ (m−1)n elde edilir. Ayrıca, sol üst (n−1) × (n−1) blok ve ortak toplam A’yı tek biçimde belirler. Son sütunla son satır çıkarma yoluyla doldurulur. Tüm satır toplamları ile tüm sütun toplamlarının toplamları eşit olduğundan sağ alt girdi için iki koşul uyuşur. Dolayısıyla yarı sihirli matrislerin sayısı m^((n−1)²+1) olur.
+Alt sınır buradan çıkar. $m\mid n$ ise seçilen satırlar sabittir ve $2n-1$ yerine $2n$ alınabilir. $m\geq n$ için genel alt sınır yukarı yuvarlandığında $2n-2$ olur.
 
-## 3. Tek isabetleri sayarak alt sınır
+### İki tamamlama ilkesi
 
-n ≥ m olsun. Her a = 1,…,m−1 için a’ncı satırın ilk n−1 hücresine a kalanını yazalım. Sol üst blokta geriye kalan girdiler sıfır olsun. Önceki bölümdeki yöntemle bu bloğu ortak toplamı sıfır olan bir matrise genişletelim. Seçili m−1 satırın her birinde, o satıra ayrılan sıfır dışı kalana eşit q = n−1 hücre bulunur.
+**Düzenli tamamlama.** Satır veya sütuna hat diyelim. Toplamları eşit, negatif olmayan tam sayı satır ve sütun kotalarını doldurmak için pozitif kalan iki kotanın küçüğünü kesişimlerine yazıp tekrarlayabiliriz. Böylece hat toplamları en çok $p$ olan negatif olmayan tam sayı matrisini tüm toplamlar $p$ olacak biçimde tamamlarız. Hall teoremi [5] ile $p$ permütasyona ayırırız. $p>0$ iken $k$ satır, kapasitesi $p$ olan sütunlara $kp$ birim gönderir. En az $k$ komşusu vardır. Bir tam eşleşmeyi çıkarıp işlemi tekrarlarız.
 
-r katsayılı permütasyon içeren bir gösterim alalım. Her seçili hücreye en az bir permütasyon isabet eder. Yalnız bir permütasyon isabet ediyorsa onun katsayısı hücrenin a değerine eşit olmalıdır. a’ncı satırdaki seçili j hücresi için isabet sayısı h_j, h_j = 1 olayının göstergesi s_j olsun. O zaman h_j+s_j ≥ 2. Bir permütasyon bir satırda en çok bir seçili hücreye isabet ettiğinden ∑ h_j ≤ r. Benzer biçimde ∑ s_j ≤ r_a olur. Burada r_a, katsayısı a olan terimlerin sayısıdır. Böylece 2q ≤ r+r_a elde edilir. m−1 farklı sıfır dışı katsayı üzerinden toplar ve ∑ r_a ≤ r kullanırsak mr ≥ 2(m−1)q çıkar.
+**İşaretli maliyet.** Hat toplamları sıfır olan bir tam sayı matrisinde bir hattın mutlak değerler toplamına yük diyelim. Yükler en çok $L$ ise pozitif kısım ile negatif kısmın mutlak değerinin karşılıklı hat toplamları eşittir ve en çok $\lfloor L/2\rfloor$ olur. İkisine aynı tamamlama matrisini ekleyip ayrışımlarını çıkarırız. En çok $L$ terim yeter.
 
-m, n’yi bölüyorsa, 1,…,m−1 değerlerini taşıyan m−1 tam sabit satır kullanalım. Bir ek satırın sabit değerini −∑_{a=1}^{m−1} a seçip kalan satırları sıfırla dolduralım. Her sütunun toplamı sıfırdır. m, n’yi böldüğünden her satırın toplamı da sıfırdır. Bu tanık için q = n olur.
+**Temel sınır.** Mod $m$ için en küçük negatif olmayan temsilcilerin hat toplamları birbirine denktir. Eksikleri $m$ ile bölüp doldurarak tüm toplamları $m$ katları ekleyerek en büyüğe tamamlarız. Böylece $B_m(n)\leq (m-1)n$ elde edilir [1].
 
-## 4. Dengeli kenar renklendirmesiyle üst sınır
+---
 
-**Lemma 4 (dengeli iki parçalı çizge renklendirmesi [5]).** Sonlu bir iki parçalı çizgenin kenarları m ≥ 1 renge boyanabilir ve d dereceli her köşede her renk ⌊d/m⌋ veya ⌈d/m⌉ kez görülür.
+## 3. Etiket çiftlerini yuvarlama
 
-**Kanıt.** Her köşedeki kenarları m boyutlu gruplara ve varsa daha küçük bir son gruba ayıralım. Köşeyi grup başına bir kopyayla değiştirelim. Her eski kenarı, iki ucunda kendisine ayrılmış kopyalar arasına koyalım. İki taraftaki köşe sayılarını, gerekirse yalıtılmış köşeler ekleyerek eşitleyelim. Yeni çizgenin en büyük derecesi m’dir ve iki taraftaki toplam derece açıkları eşittir. Lemma 2 ile kenar ekleyip m-düzenli bir çoklu çizge elde edelim ve onu m tam eşlemeye ayıralım. Her eşlemeye farklı bir renk verip eklenen kenarları kaldıralım. Tam gruplar her renkten bir kenar, eksik grup ise her renkten en çok bir kenar içerir. Kopyaları birleştirince istenen renk adetleri elde edilir. □
+İlk sürümde [6] her kalıntıya ayrı ayrı dengeli kenar renklendirmesi [7] uygulanıyordu. Şimdi tüm etiket sayılarını birlikte kontrol ediyoruz. Eksikleri sonradan doldurabildiğimiz için yalnızca yukarı yönlü sapmaları sınırlamak yeterli.
 
-**Adım 1. Girdileri iki parçaya ayırma.** Her s ∈ R için satır ve sütunları köşe, değeri s olan hücreleri kenar olarak alıp Lemma 4’ü uygulayalım. Renkleri R ile etiketleyelim. Değeri s ve rengi b olan (i,j) hücresine (b,s−b) sıralı ikilisini atayalım. Sıfır dışı her a ∈ R için W_a(i,j), bu ikilide a’nın kaç kez göründüğünü saysın. İki bileşen de a ise adet ikidir. R üzerinde hücre hücre A = ∑_{a≠0} aW_a elde edilir.
+**Yuvarlama lemması.** $h$ nesnenin her biri için olasılıkları rasyonel olan sonlu sayıda seçenek olsun. Her seçenek sonlu sayıda kısıta toplamı en çok dört olan negatif olmayan rasyonel ağırlıklar yüklesin. Her nesne için tek bir seçenek seçerek her yükü başlangıçtaki beklenen değerinin en çok dört üzerinde tutabiliriz.
 
-**Adım 2. Satır ve sütun toplamlarının denetimi.** Bir v satırı veya sütunu seçelim. d_s, burada s değerli girdi sayısı ve Q = ∑_s ⌊d_s/m⌋ olsun. ∑_s d_s = n ve ∑_s (d_s mod m) ≤ m(m−1) olduğundan
+**İspat.** Güncel olasılıklardan $x_i>0$ olanların indis kümesi $S$ olsun. İlk yükü $R$, ağırlıkları $w_i$ olan kısıtın eşitliğini yalnızca $\sum_{i\in S}w_i>R+4$ iken koruyalım. Küme küçüldüğü için bıraktığımız kısıt güvenli kalır. Korunan her kısıt için $\sum_{i\in S}w_i(1-x_i)>4$ olur. Bu ifadelerin toplamı şu sayıyı aşmaz.
 
-> ⌊n/m⌋ − (m−1) ≤ Q ≤ ⌊n/m⌋.
+$$
+4\sum_{i\in S}(1-x_i)=4(|S|-h).
+$$
 
-Değeri s olan hücrelerde a, ilk konumda a renginden ve ikinci konumda s−a renginden gelir. İki renk çakışsa da iki konum ayrı sayılır. Lemma 4’e göre iki adet toplamı 2⌊d_s/m⌋ ile 2⌊d_s/m⌋+2 arasındadır. Dolayısıyla W_a’nın her satır ve sütun toplamı 2⌊n/m⌋−2(m−1) ile p = 2⌊n/m⌋+2m arasındadır. Bu eşitsizlikler tamsayılardadır ve alt sınır negatif olduğunda bir kısıt getirmez.
+$|S|>h$ ise korunan denklem sayısı $|S|-h$ değerinden küçüktür. Nesnelere ait $h$ denklem de eklendiğinde bu sistemin $S$ üzerinde sıfırdan farklı rasyonel bir çekirdek vektörü vardır. Her nesnede toplam sabit olduğundan vektörde iki işaret de bulunur. İlk olasılık sıfıra ulaşıncaya kadar bu yönde ilerleyelim. $S$ küçülür. Boyut $h$ olduğunda her nesneye tek seçenek kalır.
 
-**Adım 3. Tamamlama ve ayrıştırma.** Her a ≠ 0 için W_a’nın p’ye olan satır ve sütun açıkları negatif değildir, toplamları eşittir ve her açık en çok 4m’dir. Lemma 2 ile bir Z_a taşıma matrisi bulup W_a+Z_a’yı p permütasyona ayıralım. R üzerinde S = ∑_{a≠0} a(W_a+Z_a) olsun. Böylece S, en çok (m−1)p katsayılı permütasyona ayrılır ve yarı sihirlidir.
+### Düzenli bir çoklu grafa uygulama
 
-**Adım 4. Hatayı düzeltme.** E = A−S = −∑_{a≠0} aZ_a da yarı sihirlidir. Bir satır veya sütunda E’nin sıfır dışı her hücresi en az bir Z_a’nın desteğindedir. Z_a’ların o satır veya sütundaki toplamı en çok 4m(m−1) olduğundan E’nin sıfır dışı hücre sayısı da bu miktarı aşamaz. Her temsilci en çok m−1 olduğundan temsilci toplamı en çok D = 4m(m−1)² olur. Lemma 3, E’yi en çok D permütasyona ayırır. S ve E ayrıştırmalarını birleştirmek Teorem 1’in üst sınırını verir. Alt ve üst sınırları n’ye bölüp n’yi sonsuza götürmek limiti kanıtlar. □
+$W$ ortak toplamı $D$ olan negatif olmayan bir tam sayı matrisi olsun. $W_{ij}$ sayısı $(i,j)$ hücresindeki kenar sayısını göstersin. $W$ sıfırken sıfır olan mod $b$ bir hedefi kodlayalım. Dolu her hücrede bir kenara hedef değeri, diğerlerine sıfır verelim. Değeri $x$ olan kenara mod $b$ altında $u,x-u$ etiketlerini verelim. Başlangıçta $u$ eşit olasılıklı olsun.
 
-## 5. Ek sınırlar ve kesin değerler
+Her hatta her etiketin tekrarlarını da sayalım. Bir seçenek toplam dört katkı verir. Her sayımın beklenen değeri $2D/b$ olur. Lemmaya göre her sayı en çok $p=\lfloor 2D/b\rfloor+4$ olur. Her etiket matrisini $p$ derecesine tamamlayalım. Hat başına toplam ekleme $bp-2D\leq4b$ olur. Sıfır etiketine sıfır katsayısı veren her ağırlıklandırmada tamamlanmış toplam en çok $(b-1)p$ permütasyon gerektirir.
 
-**Seyrek yuvarlama yöntemi.** Aynı katsayı ayrımı 2(m−1)n/m + 8(m−1) + 16(m−1)² üst sınırını da verir. (b,Aᵢⱼ−b) ikilisi için başlangıçta 1/m değerli x_{ij,b} değişkeni koyalım. Her hücrede toplam 1 olsun. Her satır veya sütunda, sıfır dışı her katsayının ağırlıklı adedi başlangıçta 2n/m olarak korunsun. İki bileşenin her biri bir satır ve bir sütuna katkı yaptığından bir değişkenin bu adet denklemlerindeki toplam ağırlığı en çok dörttür. 0 veya 1’e ulaşan değişkenleri sabitleyelim. Kesirli değişkenler üzerindeki kalan ağırlığı en çok sekiz olan adet denklemlerini kalıcı olarak bırakalım. F değişken kesirliyse bunlara temas eden hücre denklemleri en çok F/2 tanedir. Etkin adet denklemleri F/2’den azdır, çünkü her birinin ağırlığı sekizden büyük ve toplam ağırlık en çok 4F’dir. F > 0 olduğunda korunan denklemlerin sıfır uzayında bir değişken 0 veya 1’e varana kadar ilerleyelim. Son adetler 2n/m’den en çok sekiz sapar. Her katsayı için en büyük satır veya sütun toplamına tamamlandığında en büyük açık 16’dır. Hataya Lemma 3 uygulanınca belirtilen sınır elde edilir. Bu toplamsal sabit, Teorem 1’de p yerine 2n/m+2m konduğunda elde edilen sabitten m ≥ 5 için küçüktür.
+---
 
-**Büyüyen m için bir sınır.** m−1 ≤ 2ᵏ ve k ≥ 0 ise Bₘ(n) ≤ 2⌊n/2⌋(k+1)+1. Tamsayı satır ve sütun toplamlarına sahip bir rasyonel matris, bu toplamlar korunarak hücre hücre aşağıya veya yukarıya yuvarlanabilir. Önce taban değerleri çıkaralım. Kesirli konumlarda birim kapasiteli satır-sütun akışı ve tamsayı kotalar, tamsayı maksimum akış yoluyla böyle bir yuvarlama verir. A’dan dI çıkaralım, en küçük negatif olmayan temsilciler matrisi R’yi alalım ve R/m’yi ortak tamsayı toplamlarını koruyarak H’ye yuvarlayalım. R−mH, satır ve sütun toplamları sıfır, mutlak girdileri en çok m−1 olan bir kaldırmadır. Mutlak girdileri en çok 2ᵏ olan sıfır toplamlı bir X için k>0 iken X/2’yi, satır ve sütun toplamları sıfır kalacak şekilde Y’ye yuvarlayalım. Y’nin mutlak girdileri en çok 2^(k−1) olur ve X−2Y, {−1,0,1} girdili sıfır toplamlı bir matristir. k=0 iken doğrudan X kullanılır. Bu işaretli matrisin pozitif ve negatif kısımları her satır ve sütunda eşit ve en çok ⌊n/2⌋ toplamına sahiptir. İki kısma aynı taşıma matrisini ekleyerek ortak derece ⌊n/2⌋’ye tamamlayıp ayrıştırmalarını çıkaralım. Her adım en çok 2⌊n/2⌋ permütasyon gerektirir. k+1 adım sonunda dI’yı geri eklemek sınırı verir.
+## 4. Kalan matris ve basamakları
 
-**Küçük boyutlar.** Bₘ(1)=1 ve Bₘ(2)=2. Her 2 × 2 yarı sihirli matris iki permütasyon matrisinin birleşimidir ve tüm girdileri 1 olan matris her ikisini de gerektirir. Benzer biçimde temel üst sınır ve tüm girdileri 1 olan matris B₂(n)=n sonucunu verir. n=3 için
+§3’ü $A$ matrisine mod $m$ altında, her hücrede bir kenarla uygulayalım. Her etiketin katsayısı kendi kalıntısı olsun. Tamamlanan toplam $S$ en çok $(2-2/m)n+4(m-1)$ terim gerektirir. $A-S$ yarı sihirlidir. Ortak toplamı birim matrisle çarpıp bir terim karşılığında çıkaralım. Kalanın hat toplamları sıfırdır. Yalnızca eklenen etiketlerin yerlerinde ve köşegende sıfırdan farklı olabilir. Bu çoklukları $D=4m+1$ ortak toplamına tamamlayıp matrise $W$ diyelim.
 
-> Bₘ(3) = 6 − ⌈6/m⌉.
+**Kaldırma.** Hat toplamları tam sayı olan rasyonel bir matrisi bu toplamları koruyarak aşağı veya yukarı yuvarlayabiliriz. Kesirli hücrelerin iki parçalı grafında derecesi bir olan köşe yoktur. Çift uzunluklu bir çevrimde ilk tam sayı sınırına kadar hücreleri dönüşümlü artırıp azaltırız. Tamamı tam sayı olana dek tekrarlarız. Böylece mod $b$ altında hat toplamları sıfır olan matris, sıfırları korunarak mutlak değerleri $b$ altında ve hat toplamları sıfır olan tam sayılara kaldırılır. Temsilciler matrisi $R$ ise $R/b$ matrisini yuvarlayıp $b$ ile çarpar ve $R$’den çıkarırız. Kalanı mod $m$ için bu şekilde kaldırıp $X$ elde edelim.
 
-Her hücre tam bir çift ve bir tek permütasyona aittir. Her çift-tek permütasyon çifti de tek bir hücrede kesişir. Bu nedenle, katsayıları matrise gönderen dönüşümün çekirdeği, üç çift katsayıya ortak t ekleyip üç tek katsayıdan t çıkarmaktan ibarettir. Çekirdeğin boyutu m, görüntünün boyutu m⁵’tir. Görüntü böylece bütün 3 × 3 yarı sihirli matrisleri kapsar. Bir eşsınıfta altı katsayının her biri t’nin tam bir değeri için sıfırlanır. En iyi seçim, sıfırlayan değerler arasında en sık görüleni seçer. En büyük tekrar en az ⌈6/m⌉’dir ve altı değer m kalana olabildiğince dengeli dağıtıldığında eşitlik elde edilir.
+### Tek basamağın maliyeti
 
-**Sabit n, büyük m.** d=(n−1)²+1 olsun. Birim permütasyon, (i n) yer değiştirmeleri ve farklı i,j<n için (i j n) döngüleri, R üzerindeki yarı sihirli matrisleri geren d permütasyon matrisi verir. Sol üst blokta (i n)’den birim permütasyon matrisini çıkarmak, ortak toplamı sıfır olan −Eᵢᵢ’yi verir. Benzer fark (i j n) için Eᵢⱼ−Eᵢᵢ−Eⱼⱼ olur. Burada P_π(i,π(i))=1 kullanılır. Bu farklar ortak toplam sıfırken bütün sol üst bloğu, birim matris ise ortak toplamı bağımsız olarak belirler. C binom katsayısı olmak üzere m > C(n!,d−1) ise, d−1 veya daha az terimle temsil edilebilen en çok C(n!,d−1)m^(d−1) matris vardır. Çünkü her destek d−1 elemana tamamlanabilir ve tüm destekler üzerinden birleşim sınırı uygulanabilir. Bu sayı mᵈ’den küçüktür. Dolayısıyla bu aralıkta Bₘ(n)=d olur.
+$b=2s+1$ olsun. Hat toplamları sıfır olan, $W$ üzerinde desteklenen ve $|T_{ij}|\leq b$ koşulunu sağlayan bir tam sayı matrisi $T$ alalım. §3 ile mod $b$ altında kodlayıp etiketlere $-s$ ile $s$ arasındaki tam sayıları verelim. İlk etiketlerin ağırlıklı toplamı $P$, eklemelerinki $E$ olsun. Ağırlıkların toplamı sıfırdır. Bu yüzden $P+E$ matrisinin hat toplamları sıfırdır. Maliyeti en çok $2D+8s$ terimdir. $E$ için her hattın yükü en çok $4bs$ olur.
 
-## 6. Hesaplama ve biçimsel doğrulama
+$T=P+bY$ yazalım. Çokluğu $w>0$ olan hücrede $b|Y_{ij}|\leq b+(b-1)w<b(w+1)$ olduğundan $|Y_{ij}|\leq w$ olur. Diğer hücrelerde elde sıfırdır. Böylece $Y$ için hat yükü en çok $D$ olur. Hat toplamlarını $b$ ile çarpınca $E$’nin karşılık gelen toplamlarını elde ederiz. Dolayısıyla bu toplamların mutlak değeri en çok $e=4s$ olur.
 
-n≤4 ve 2≤m≤5 için yapılan kapsamlı genişlik öncelikli aramada bir durumun koordinatları sol üst blok ile ortak toplamdır. Her kenar bir permütasyon matrisinin sıfır dışı katsayılı katını ekler. Dolayısıyla sıfırdan olan uzaklık tam olarak βₘ, en büyük uzaklık Bₘ(n)’dir. n=4 için m=2,3,4,5 sırasına karşılık gelen maksimumlar 4,6,6,7’dir. Dördüncü boyutta mod 3 değeri daha önce biliniyordu [1]. Ayrıca yapıcı bir Python uygulaması ve kaydedilmiş 108 sertifika kontrolü mevcuttur. Bu deneyler limit kanıtının dışında tutulur.
+§2 ile biri $e$’den $Y$’nin toplamları çıkarılarak belirlenen, diğeri sabit $e$ toplamlı iki negatif olmayan matris kuralım. Birincisini ekleyip ikincisini çıkaralım. Net değişim $G$ için hat yükü en çok $3e$ olur. $F=Y+G$ ile $-E-bG$ sıfır toplamlıdır. Yükleri en çok $D+12s$ ve $16bs$ olur. $T=(P+E)+bF-E-bG$ içinde ikisine de §2’yi uygulayalım. Ölçekleme ek terim gerektirmez. Toplam maliyet için şu sınırı elde ederiz.
 
-Lean’de `SemimagicAsymptotic.main`, her 2≤m doğal sayısı için limiti ifade eder ve iki sınırı kendi kanıtında çıkarır. Özgün kaynak Lean 4.37.0-rc2 ve Mathlib ile denetlendi. Biçimsel üst sınır mr ≤ 2(m−1)n+10m⁵ biçimindedir. Lemma 3’e göre daha geniş bir modüler kaldırma sınırı kullanır. Ayrıca bir uyumluluk kopyası yerel Windows Lean 4.19.0 yürütülebilir dosyası ve c44e0c8ee63ca166450922a373c7409c5d26b00b Mathlib sürümüyle yeniden derlendi. Derleme ve ayrı teorem imzası denetiminin ikisi de sıfır çıkış koduyla sonuçlandı ve uyarılar hata olarak ele alındı. Her iki aksiyom raporu da propext, Classical.choice ve Quot.sound bildirdi. Biçimsel kapsam genel alt sınır, limit için yeterli bir genel üst sınır ve limitin kendisidir. Bölüm 5’teki diğer sonuçlar bu metinde matematiksel olarak kanıtlanmıştır. Kaynak özetleri, uyumluluk değişiklikleri ve derleme günlüğü depodadır [6].
+$$
+f(D,s)=2D+8s+D+12s+16bs=3D+36s+32s^2.
+$$
 
-**Araştırma durumu ve açıklama.** Bu metin bir ön baskıdır. Kaynaklar problemin ve kullanılan yardımcı sonuçların geçmişini belgeler. Sabit modüldeki asimptotik formülün yayın önceliği henüz belirlenmedi. Matematiksel keşif, biçimselleştirme, hesaplama ve metin hazırlamada ChatGPT, Codex ve Claude desteği kullanıldı.
+---
 
-## Kaynakça
+## 5. İki tabanın seçimi
 
-[1] D. B. Leep ve G. Myerson, “Marriage, Magic, and Solitaire,” American Mathematical Monthly 106 (1999), no. 5, 419–429, özellikle §9. https://doi.org/10.2307/2589146
+$m\leq12$ için §2’yi doğrudan $X$’e uygulayalım. Hat yükü en çok $(m-1)D$ olur. İlk adım da eklendiğinde $(2-2/m)n$ üzerindeki ek maliyet en çok $4(m-1)+1+(m-1)D\leq52m$ olur.
 
-[2] G. Myerson, “Open problems which might benefit from computational experiments” başlıklı soruya yanıt, MathOverflow, 11 Ağustos 2025, üçüncü soru. https://mathoverflow.net/a/499014
+Aksi halde $bc\geq m-1$ olacak biçimde $b=2s+1$ ve $c=2t+1$ seçelim. §4 ile $X$’i mod $b$ altında $|Z_{ij}|<b$ koşulunu sağlayan $Z$ matrisine kaldıralım. $X=Z+bY$ yazalım. $|X_{ij}|\leq bc$ olduğundan tam sayılarda $|Y_{ij}|\leq c$ olur. Her iki basamak da sıfır toplamlıdır ve $W$’nin desteği dışında sıfırdır. Basamak yöntemini $Z$ ve $Y$ için ayrı ayrı uygulayıp birleşimi mod $m$ altında indirgeyelim. Ek maliyet şu ifadeyi aşmaz.
 
-[3] R. A. Brualdi ve S. A. Meyer, “Combinatorial properties of integer matrices and integer matrices mod k,” Linear and Multilinear Algebra 66 (2018), no. 7, 1380–1402. https://doi.org/10.1080/03081087.2017.1356260
+$$
+4(m-1)+1+f(D,s)+f(D,t)=28m+3+36(s+t)+32(s^2+t^2).
+$$
 
-[4] R. A. Brualdi ve S. A. Meyer, [3] için düzeltme, Linear and Multilinear Algebra 67 (2019), no. 3, 647–648. https://doi.org/10.1080/03081087.2018.1538314
+| $m$ | $s$ | $t$ | $bc$ |
+|---|---|---|---|
+| 13–16 | 1 | 2 | 15 |
+| 17–26 | 2 | 2 | 25 |
+| 27–36 | 2 | 3 | 35 |
+| 37–50 | 3 | 3 | 49 |
+| 51–64 | 3 | 4 | 63 |
 
-[5] D. de Werra, “Equitable colorations of graphs,” R.I.R.O. Recherche opérationnelle, Série rouge 5 (1971), no. R3, 3–8, Sonuç 3. https://www.numdam.org/item/M2AN_1971__5_3_3_0/
+Her aralığın sağ ucunda $bc\geq m-1$ koşulunu, sol ucunda maliyet sınırını denetlemek yeterlidir. $m\geq65$ için $k=\lfloor\sqrt{m-2}\rfloor$ ve $s=t=\lfloor(k+1)/2\rfloor$ alalım. $2s+1\geq k+1$ ve $2s-1\leq k$ olduğu için $bc\geq m-1$ ve $m\geq4s^2-4s+3$ olur. Gerekli eşitsizlik $64s^2+72s+3\leq24m$ biçimindedir. $s\leq4$ için $m\geq65$ yeterlidir. $s\geq5$ için farkın şu pozitif alt sınırı vardır.
 
-[6] M. Öztürk, kaynak kodu, kanıt notları ve doğrulama çıktıları. https://github.com/MstfOztrk/semimagic-permutation-length
+$$
+32s^2-168s+69=32(s-5)^2+152(s-5)+29>0.
+$$
 
-[7] P. Hall, “On Representatives of Subsets,” Journal of the London Mathematical Society s1-10 (1935), no. 1, 26–30. https://doi.org/10.1112/jlms/s1-10.37.26
+Böylece Teorem 1 kanıtlandı. $n\geq m$ için her iki tarafı $n$ ile bölelim.
+
+$$
+-\frac{1-1/m}{n}\leq\frac{B_m(n)}{n}-\left(2-\frac{2}{m}\right)\leq\frac{52m}{n}.
+$$
+
+Sabit $m$ için oran $2-2/m$ değerine yaklaşır. $m=o(n)$ olduğunda da fark sıfıra gider. Ayrıca $m\to\infty$ ise oran ikiye yaklaşır. $m^2=o(n)$ durumunda daha hassas açılım $B_m(n)=2n-2n/m+o(n/m)$ olur.
+
+---
+
+## 6. Tek çarpanlarda engel
+
+$m=2h$, $n=ht$ olsun. Gerekirse sıfırlarla tamamlayarak $(2h-1)t$ terimin yettiğini varsayalım. $C_x$ katsayısı $x$ olan terimleri saysın. Sıfırdan farklı sabit $x$ satırı $C_x\geq t$ gerektirir. Eşitlikte her hücreye ya tek bir $x$ ya da toplamı $x$ olan iki katkı gelir. Dolayısıyla $2y=x$ iken $C_y$ çifttir. İlk $n-1$ hücresi $x\neq 0$ olan satırın son hücresindeki toplam katkı sayısına $H$, bunlardan katsayısı $x$ olanlara $H_x$ diyelim. §2’ye göre
+
+$$
+H+H_x\leq 2+C_x-t.
+$$
+
+**$h=2$ durumu.** $t\geq5$ tek olsun. Üç satır 1, bir satır 3, kalan satırlar son hücresi sıfır olan 2’lerden oluşsun. Mod 4’te tüm toplamlar 2’dir. $C_1,C_3\geq t$ ve $t-2\leq C_2\leq t$ olur. $C_2<t$ ise alt satırların son hücrelerine en çok bir katkı gelir. Hücre sıfır olduğundan bu katkı sıfırdan farklı olamaz. Son sütun için
+
+$$
+C_1+C_2+C_3\leq 3(2+C_1-t)+(2+C_3-t).
+$$
+
+$C_1\leq2t-C_2$ kullanılırsa $3C_2\leq8$ çıkar. Bu imkânsızdır. Diğer durumda üç sayı da $t$ olur. Alt satırların son hücrelerine 2 katsayısı gelse tek başına kalması gerekirdi. Tek başına 2 hücreyi sıfır yapamaz. Üstteki dört hücrenin her biri en çok bir adet 2 alabilir. Bu, $t$ adet 2 için yetersizdir.
+
+**$h=3$ durumu.** Tek $t\geq3$ için sabit $2,2,4$ satırları, sonu 2 olan bir 5 satırı ve sonu 4 olan 1 satırları alalım. Mod 6’da toplamlar sıfırdır. $4+4=2$ olduğundan $C_2=C_4=t$ çiftlik koşuluyla çelişir. En çok $3t-1=n-1$ tek katsayı vardır. Sabit olmayan her satırın ilk $n-1$ hücresi hepsini kullanır. $C_2,C_4\leq t+1$ olduğundan son sütunun ilk üç hücresinin her biri en çok üç katkı alır. Bunların en çok ikisi tektir. Altı yer $n-1\geq8$ katkıya yetmez.
+
+**$h\geq4$ durumu.** Tek $t\geq3$ için ilk satıra sonu $-(n-1)$ olan 1’ler, ardından $1\leq i\leq n-2$ için sabit $2i$ satırları yazalım. Sütunları sıfıra tamamlayalım. Sıfır dışındaki her çift kalıntı bir sabit satırda geçer. İlk satır, zorunlu $(h-1)t$ çift terime ek olarak en çok bir terime izin verir. $h=4$ iken son hücre de tek olduğundan ek yer yoktur. Çiftlik koşulundan $(2,4)$ ve $(-2,-4)$ çiftlerinin her biri bir ek terim ister. $h\geq5$ için çiftler ayrıktır. $h=4$ için ilk çift yeterlidir.
+
+---
+
+## 7. Çift çarpanlar ve kesin örnekler
+
+$t=2k$, $k\geq3h+2$ olsun. $a=h$, $m=2h$, $n=mk$ ve $S=R\setminus\{0,a\}$ alalım. Etiketi $x$ olan satır ilk $n-1$ hücrede $x$, sonda $x+a$ içerir. $S$’nin her etiketini bir kez kullanalım. Ardından $1,h-1$ ve son olarak $n-m$ adet $a$ ekleyelim. $S$’nin elemanları zıt çiftler halinde sıfıra, ek çift ise $a$’ya toplanır. $n-m$ ve $n$ çift olduğundan her hat toplamı $a$ olur.
+
+$r=(m-1)t$ terim varsayalım. $x\in S$ için $a$ katsayılı katkıları saymadan diğerlerine birer puan, $x$ veya $x+a$ katsayılılara birer ek puan verelim. $x$ satırının her hücresi iki puan gerektirir. Yalnız $a$ katsayılarının toplamı sıfır veya $a$ olur. Başka tek bir katkı varsa katsayısı $x$ veya $x+a$ olmak zorundadır. Dolayısıyla
+
+$$
+r-C_a+C_x+C_{x+a}\geq2n.
+$$
+
+Ayrık $h-1$ tane $\{x,x+a\}$ çifti için birer kez toplayalım. Toplam sayıları en çok $r-C_a$ olduğundan $C_a\leq t$ elde ederiz. $a$ etiketli satırlardan $C_a\geq t-2$ çıkar. Son hücreleri sıfırdır ve $H+H_a\leq2$ nedeniyle bu hücrelere $a$ gelemez.
+
+$x\in S$ iken son hücrede en az bir katkı $a$’dan farklıdır. Demek ki buraya en çok $D_x=C_x+1-t$ adet $a$ gelir ve $D_x\geq0$ olur. Toplarsak
+
+$$
+\sum_{x\in S}D_x\leq r-C_a+(m-2)(1-t)\leq m.
+$$
+
+Ek satırların her biri de en çok $m$ adet alır. Son sütunda en fazla $3m$ adet $a$ bulunabilir. Oysa $C_a\geq t-2>3m$ olur. Bu çelişki ve §6, Teorem 2’yi kanıtlar.
+
+### §6’daki dört matris
+
+| $m$ | $n$ | $(2-2/m)n$ | $\beta_m(A)$ |
+|---|---|---|---|
+| 4 | 10 | 15 | 16 |
+| 4 | 14 | 21 | 22 |
+| 6 | 9 | 15 | 16 |
+| 6 | 15 | 25 | 26 |
+
+Açık permütasyon listeleri bu uzunluklara ulaşır. Her değer ilgili matris için kesindir ve $B_m(n)$ için bir alt sınır verir.
+
+---
+
+## 8. Kapsam ve doğrulama
+
+**Mod 3.** Önceki mod 3 ispatımız her pozitif boyutta $B_3(n)\leq\lceil 3n/2\rceil$ verir. Bakhodirkhodzhaev [8], $n\geq6$ için $B_3(n)=\lceil4n/3\rceil$ sonucunu bildirir. Teorem 2 bu yuvarlama düzeninin tüm çift modlara genellenemeyeceğini gösterir. İki teoremin de ispatı bu mod 3 sonucundan bağımsızdır.
+
+**Biçimsel kapsam.** uniform alt projesinde Lean 4.19.0 ve Mathlib v4.19.0 üst sınırı (UniformSM), alt sınırı ve çift mod farkını (LowerSM), değişen mod tahminlerini (MovingSM) denetler. Limitler, her pozitif tam sayı hassasiyet parametresi için yeterince büyük boyutlarda geçerli, paydaları temizlenmiş eşitsizliklerle yazılmıştır. Özgün ispat, sabit mod limitini gerçek sayılarda ifade eder.
+
+**Kayıtlar.** Temiz derleme günlüğünde 14 modül ve 20 aksiyom sorgusu bulunur. Yalnızca propext, Classical.choice ve Quot.sound görünür. Dört kesin uzunluğu ayrı bir Lean dosyası (Examples) denetler. Bağımsız genişlik öncelikli arama 19 parametre çiftinde 72.571 matrisi taradı. İspatlar deneylere dayanmaz. İlk sürüm [6] dengeli renklendirme ispatını ve diğer kesin durumları içerir.
+
+**Açıklama.** Araştırma, biçimsel ispat, hesaplama ve yazımda ChatGPT, Codex ve Claude kullanıldı. Ön baskı için öncelik veya bağımsız hakem onayı iddiası yoktur.
+
+### Kaynaklar
+
+[1] D. B. Leep and G. Myerson. [Marriage, Magic, and Solitaire](https://doi.org/10.2307/2589146). American Mathematical Monthly 106 (1999), 419–429. See §9.
+
+[2] G. Myerson. [Open problems which might benefit from computational experiments](https://mathoverflow.net/a/499014). MathOverflow, answer 499014, item 3 (2025).
+
+[3] R. A. Brualdi and S. A. Meyer. [Combinatorial properties of integer matrices and integer matrices mod k](https://doi.org/10.1080/03081087.2017.1356260). Linear and Multilinear Algebra 66 (2018), 1380–1402.
+
+[4] R. A. Brualdi and S. A. Meyer. [Corrigendum to item 3](https://doi.org/10.1080/03081087.2018.1538314). Linear and Multilinear Algebra 67 (2019), 647–648.
+
+[5] P. Hall. [On Representatives of Subsets](https://doi.org/10.1112/jlms/s1-10.37.26). Journal of the London Mathematical Society 10 (1935), 26–30.
+
+[6] M. Öztürk. [Permutation length of semimagic matrices modulo m](https://github.com/MstfOztrk/semimagic-permutation-length/tree/a954850fea6d870bb708b9d26279303ad5613295/paper). First version, 6 December 2026.
+
+[7] D. de Werra. [Equitable colorations of graphs](https://www.numdam.org/item/M2AN_1971__5_3_3_0/). R.I.R.O. Série rouge 5 (1971), 3–8.
+
+[8] T. Bakhodirkhodzhaev. [Ternary permutation support, Theorem 1](https://zenodo.org/records/25262539). Zenodo, record 25262539.

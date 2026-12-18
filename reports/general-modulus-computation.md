@@ -19,3 +19,9 @@ python experiments/general_equitable.py
 ```
 
 See [exact histograms](exact_bfs.log), [constructive output](general_equitable.log) and the [recorded environment](general-environment.log).
+
+## Second edition
+
+The independent [Python breadth-first search](../uniform/checks.py) enumerated 72,571 states across 19 pairs of parameters. A separate loop in the same script checked the construction cost for every modulus from 2 through 1,000,000. These runs are recorded in [finite-checks.log](../uniform/finite-checks.log). The earlier C++ search above covers a different parameter range.
+
+The [four JSON certificates](../uniform/examples/) reconstruct individual matrices. Their exact lengths follow from the upper certificates together with the lower proofs in [AllEven.lean](../uniform/AllEven.lean). The [log](../uniform/examples/verification.log) includes the corresponding axiom outputs. See [the replay guide](../uniform/README.md) for both tests.

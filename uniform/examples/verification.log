@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'EvenObstruction.counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.integral_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.M4N10.exact_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.M6N9.exact_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.M4N14.exact_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.M6N15.exact_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+All three Lean commands exited 0
+45a2fa684466d5452452c8089a56fa39d2b4c29ac25750fc9240849b41c4b930  AllEven.lean
+34e6f3c1b43d34b2e4922feec24b3110484c3a4ea0771ace96503e8deb9d2ec6  Examples.lean
+8903d8d2709a8b0ccf4a2826a1678e0fda79718a267477e92cb9276d32b421a0  Multiples.lean
+PASS m=4 n=10 r=16 distinct terms, 100 entries, 20 margins
+PASS m=4 n=14 r=22 distinct terms, 196 entries, 28 margins
+PASS m=6 n=9 r=16 distinct terms, 81 entries, 18 margins
+PASS m=6 n=15 r=26 distinct terms, 225 entries, 30 margins

@@ -39,3 +39,17 @@ The exact order-four maximum of six is due to Leep and Myerson (1999, Section 9)
 - Gerry Myerson, [“Semi-magic squares and permutation matrices”](https://www.unsw.edu.au/science/our-schools/maths/engage-with-us/seminars/2016/semi-magic-squares-permutation-matrices), UNSW seminar, 10 May 2016.
 - Gerry Myerson, [third semimagic question in answer 499014 to “Open problems which might benefit from computational experiments”](https://mathoverflow.net/a/499014), MathOverflow, 11 August 2025. See the [revision record](https://api.stackexchange.com/2.3/posts/499014/revisions?site=mathoverflow&filter=withbody).
 - Richard A. Brualdi and Seth A. Meyer, [“Combinatorial properties of integer matrices and integer matrices mod k”](https://doi.org/10.1080/03081087.2017.1356260), *Linear and Multilinear Algebra* 66(7), 1380–1402, and their [corrigendum](https://doi.org/10.1080/03081087.2018.1538314).
+
+## Subsequent work and replay
+
+[T. Bakhodirkhodzhaev’s Zenodo record](https://zenodo.org/records/25262539) reports the sharp value $B_3(n)=\lceil4n/3\rceil$ for $n\geq6$. This is one term below each piecewise bound above in that range. The present Lean files prove the original bounds stated at the top of this note. The [general-modulus preprint](paper/semimagic-permutation-length-en.pdf) develops a separate uniform estimate and an even-modulus obstruction.
+
+Run from the repository root with elan and Git installed.
+
+```sh
+lake exe cache get Mathlib.Data.ZMod.Basic Mathlib.Tactic Mathlib.Combinatorics.Hall.Basic
+lake build +SemimagicFour:olean
+lake env lean CheckAxioms.lean
+```
+
+The [recorded build](reports/portable-build-log.txt) includes the axiom reports. The order-four certificate can take several minutes to check. To regenerate it separately, run `python3 certificate/generate.py SemimagicFour.regenerated.lean`.

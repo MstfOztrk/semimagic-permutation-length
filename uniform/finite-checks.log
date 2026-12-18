@@ -1,0 +1,20 @@
+m=2 n=1 states=2 lower=0 witness=1 exact_B=1
+m=3 n=1 states=3 lower=0 witness=1 exact_B=1
+m=4 n=1 states=4 lower=0 witness=1 exact_B=1
+m=5 n=1 states=5 lower=0 witness=1 exact_B=1
+m=2 n=2 states=4 lower=2 witness=2 exact_B=2
+m=3 n=2 states=9 lower=2 witness=2 exact_B=2
+m=4 n=2 states=16 lower=2 witness=2 exact_B=2
+m=5 n=2 states=25 lower=2 witness=2 exact_B=2
+m=6 n=2 states=36 lower=2 witness=2 exact_B=2
+m=7 n=2 states=49 lower=2 witness=2 exact_B=2
+m=8 n=2 states=64 lower=2 witness=2 exact_B=2
+m=9 n=2 states=81 lower=2 witness=2 exact_B=2
+m=2 n=3 states=32 lower=3 witness=3 exact_B=3
+m=3 n=3 states=243 lower=4 witness=4 exact_B=4
+m=4 n=3 states=1024 lower=4 witness=4 exact_B=4
+m=5 n=3 states=3125 lower=4 witness=4 exact_B=4
+m=6 n=3 states=7776 lower=4 witness=5 exact_B=5
+m=2 n=4 states=1024 lower=4 witness=4 exact_B=4
+m=3 n=4 states=59049 lower=5 witness=5 exact_B=6
+Cost checks, m=2..1000000. Largest tested overhead/m for this construction: 879/17 at m= 17

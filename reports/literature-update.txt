@@ -49,3 +49,10 @@ check. This is a search result and supplies no proof of priority.
 
 These changes concern citations and historical context. The proof sources
 in this edition are byte-for-byte identical to the previously compiled files.
+
+18 December 2026 — Subsequent report
+
+T. Bakhodirkhodzhaev reports B_3(n) = ceil(4n/3) for n >= 6.
+https://zenodo.org/records/25262539
+This improves the earlier three piecewise upper bounds by one term.
+The new uniform proof does not depend on the reported ternary theorem.

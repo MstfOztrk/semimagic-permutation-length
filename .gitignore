@@ -6,3 +6,6 @@ __pycache__/
 semimagic_verify_small
 semimagic_verify_small.exe
 SemimagicFour.regenerated.lean
+/exact_bfs
+/exact_bfs.exe
+/uniform/lake-manifest.json

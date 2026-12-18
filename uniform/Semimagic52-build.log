@@ -1,0 +1,111 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+--- CoreSM.lean ---
+exit 0
+
+--- Round.lean ---
+exit 0
+
+--- Pairs.lean ---
+exit 0
+
+--- Signed.lean ---
+exit 0
+
+--- Weights.lean ---
+exit 0
+
+--- Carry.lean ---
+exit 0
+
+--- Digit.lean ---
+exit 0
+
+--- Radix.lean ---
+exit 0
+
+--- UniformSM.lean ---
+'SemimagicAsymptotic.uniform_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.uniform_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+--- AllEven.lean ---
+'EvenObstruction.counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+--- Multiples.lean ---
+'EvenObstruction.multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenObstruction.integral_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+--- LowerSM.lean ---
+'SemimagicAsymptotic.lower_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.even_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+--- MovingSM.lean ---
+'SemimagicAsymptotic.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.tends_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+--- AuditSM.lean ---
+def SemimagicAsymptotic.SemiMagic : {m n : ℕ} → Square m n → Prop :=
+fun {m n} A => ∃ d, (∀ (i : Fin n), ∑ j, A i j = d) ∧ ∀ (j : Fin n), ∑ i, A i j = d
+def SemimagicAsymptotic.Representable : {m n : ℕ} → Square m n → ℕ → Prop :=
+fun {m n} A r => ∃ p c, ∀ (i j : Fin n), A i j = ∑ t, c t * if (p t) i = j then 1 else 0
+def SemimagicAsymptotic.UniformBound : ℕ → ℕ → ℕ → Prop :=
+fun m n R => ∀ (A : Square m n), SemiMagic A → ∃ r ≤ R, Representable A r
+def SemimagicAsymptotic.B : ℕ → ℕ → ℕ :=
+fun m n => sInf {R | UniformBound m n R}
+def SemimagicAsymptotic.sublinear : (ℕ → ℕ) → Prop :=
+fun f => ∀ (q : ℕ), ∀ᶠ (n : ℕ) in Filter.atTop, q * f n ≤ n
+SemimagicAsymptotic.uniform_rep {n m : ℕ} (hm : 2 ≤ m) (A : Square m n) (ha : SemiMagic A) :
+  ∃ r, Representable A r ∧ m * r ≤ 2 * (m - 1) * n + 52 * m * m
+SemimagicAsymptotic.uniform_B (m n : ℕ) (hm : 2 ≤ m) : m * B m n ≤ 2 * (m - 1) * n + 52 * m * m
+SemimagicAsymptotic.lower_B {m k n : ℕ} (hm : 2 ≤ m) (hn : 1 ≤ n) (hk : k < n) (km : k < m) :
+  (2 * n - 1) * k ≤ (k + 1) * B m n
+SemimagicAsymptotic.sandwich (m n : ℕ) (hm : 2 ≤ m) (hn : m ≤ n) :
+  (2 * n - 1) * (m - 1) ≤ m * B m n ∧ m * B m n ≤ 2 * (m - 1) * n + 52 * m * m
+SemimagicAsymptotic.even_gap (h t : ℕ) (hh : 2 ≤ h) (ht : 6 * h + 4 ≤ t) :
+  (2 * h - 1) * t + 1 ≤ B (2 * h) (h * t) ∧ B (2 * h) (h * t) ≤ (2 * h - 1) * t + 104 * h
+SemimagicAsymptotic.moving (f : ℕ → ℕ) (hf : ∀ᶠ (n : ℕ) in Filter.atTop, 2 ≤ f n) (ho : sublinear f) (q : ℕ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    q * (2 * (f n - 1) * n) ≤ q * (f n * B (f n) n) + f n * n ∧
+      q * (f n * B (f n) n) ≤ q * (2 * (f n - 1) * n) + f n * n
+SemimagicAsymptotic.second_order (f : ℕ → ℕ) (hf : ∀ᶠ (n : ℕ) in Filter.atTop, 2 ≤ f n)
+  (ho : sublinear fun n => f n * f n) (q : ℕ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    q * (2 * (f n - 1) * n) ≤ q * (f n * B (f n) n) + n ∧ q * (f n * B (f n) n) ≤ q * (2 * (f n - 1) * n) + n
+SemimagicAsymptotic.tends_two (f : ℕ → ℕ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) (ho : sublinear f) (q : ℕ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, q * (2 * n) ≤ q * B (f n) n + n ∧ q * B (f n) n ≤ q * (2 * n) + n
+'SemimagicAsymptotic.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemimagicAsymptotic.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+All modules passed.
+45a2fa684466d5452452c8089a56fa39d2b4c29ac25750fc9240849b41c4b930  AllEven.lean
+5c61b8f6c5c0bcdcc44bd88b5ff4d9b5cb923199c24a514c9958f2e2905b9666  AuditSM.lean
+ba712934f2d6bc08021638d5d7208335ed9ea2718688f3d0a7ce4434636a3baf  Carry.lean
+029c62636031f953db2b3181bebcb4831971afd85c824dc9e3d8ecaee953ce97  CoreSM.lean
+0cec7398cb57ae2f967f43afb491411b7ef8ab00bfe4aae029bd6a86d5b34f10  Digit.lean
+1393334d3ded532364dd879d30ed51ecffd0a3c679e136027b0d736b1a02d9d2  LowerSM.lean
+ec53a48d8a6085f89ea25f9dfbe83d5be16a46e4fafad123c294b931a56db00b  MovingSM.lean
+8903d8d2709a8b0ccf4a2826a1678e0fda79718a267477e92cb9276d32b421a0  Multiples.lean
+30cd2bc7a261e575ebe73ea15e984b429089c0b3df7733b5578f73beb72e8695  Pairs.lean
+5eb5e9c135b104f7b629ab1a2ec381209a0f3d2d9860f01e4a6142a59790bf50  Radix.lean
+b39efe54bff9f5cce0aab8471f1f7044e01553ca78e52b39e1efbe4c1d8d2967  Round.lean
+0c9aa575ee952d4f6325eaacf96361143abb1c22c7b7fad27df8e402bd947ce3  Signed.lean
+2bd3ea961b68d1e606b1841b7a2057258ba808fd633209f5c6a50ee9c0cf9fcd  UniformSM.lean
+5d70a04843d424bbcca232e5ee01eef35ddf0c1e2673e69e686617801328f55b  Weights.lean
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+0257860d1f4718f8dd3e4e60f550d8677442c85664bfef123dab14ac35927e10  lakefile.toml
+3a6439135d3d84034691b2dd348ba6caedcbb0aa998f9faf700ff11f14d287cd  replay.sh
